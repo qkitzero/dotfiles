@@ -1,3 +1,6 @@
 {
-    "extensions.ignoreRecommendations": true
+  "extensions.ignoreRecommendations": true,
+  "workbench.colorTheme": "Monokai",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
 }
