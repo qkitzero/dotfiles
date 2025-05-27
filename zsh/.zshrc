@@ -106,7 +106,3 @@ source $ZSH/oh-my-zsh.sh
 
 # zsh-autosuggestions
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-
-# python
-export PATH="$HOME/Library/Python/3.9/bin:$PATH"
