@@ -1,0 +1,9 @@
+[user]
+	name = qkitzero
+	email = qkitzero@gmail.com
+[alias]
+	st = status
+	co = checkout
+	br = branch
+	ci = commit
+	sh = stash
