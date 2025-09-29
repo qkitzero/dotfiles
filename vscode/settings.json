@@ -2,6 +2,7 @@
   "extensions.ignoreRecommendations": true,
   "workbench.colorTheme": "Monokai",
   "editor.formatOnSave": true,
+  "workbench.sideBar.location": "right",
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
