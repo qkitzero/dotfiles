@@ -5,5 +5,11 @@
 	st = status
 	co = checkout
 	br = branch
-	ci = commit
-	sh = stash
+	cm = commit
+	ss = stash save
+    sa = stash apply
+    sp = stash pop
+    sl = stash list
+    sd = stash drop
+	us = reset HEAD --
+	re = reset --soft HEAD^
