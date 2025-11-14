@@ -1,6 +1,7 @@
-# dev-environment
+# Dev Environment
 
 - git
+- githooks
 - zsh
 - oh-my-zsh
 - zsh-autosuggestions
