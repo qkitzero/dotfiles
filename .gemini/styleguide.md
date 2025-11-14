@@ -1,1 +1,1 @@
-Use Japanese for all outputs.
+日本語でコードレビューしてください。
