@@ -21,4 +21,9 @@
   "[yaml]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
+  "github.copilot.enable": {
+    "*": false,
+    "go": true,
+    "typescript": false
+  }
 }
