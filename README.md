@@ -6,3 +6,4 @@
 - oh-my-zsh
 - zsh-autosuggestions
 - vscode
+- raycast
