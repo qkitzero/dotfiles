@@ -30,6 +30,8 @@
   },
   "github.copilot.nextEditSuggestions.enabled": false,
 
+  "editor.accessibilitySupport": "off",
+
   "accessibility.signals.chatEditModifiedFile": {
     "sound": "off"
   },
