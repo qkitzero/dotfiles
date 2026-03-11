@@ -6,4 +6,7 @@
 - oh-my-zsh
 - zsh-autosuggestions
 - vscode
+- prettier
+- eslint
+- gemini
 - raycast
