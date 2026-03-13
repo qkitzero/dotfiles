@@ -10,6 +10,7 @@
       "Scrollback Lines": 10000,
       "Transparency": 0.2,
       "Silence Bell": true,
+      "Use Bright Bold": false,
       "Option Key Sends": 2,
       "Right Option Key Sends": 2,
       "ASCII Anti Aliased": true,
@@ -27,6 +28,13 @@
         "Red Component": 0.98,
         "Green Component": 0.98,
         "Blue Component": 0.98,
+        "Alpha Component": 1
+      },
+      "Bold Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.05,
+        "Green Component": 0.05,
+        "Blue Component": 0.05,
         "Alpha Component": 1
       },
       "Selection Color": {
