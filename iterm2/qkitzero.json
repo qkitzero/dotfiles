@@ -1,0 +1,54 @@
+{
+  "Profiles": [
+    {
+      "Name": "qkitzero",
+      "Guid": "E1A2B3C4-D5E6-F7A8-B9C0-D1E2F3A4B5C6",
+
+      "Normal Font": "Monaco 12",
+      "Columns": 220,
+      "Rows": 50,
+      "Scrollback Lines": 10000,
+      "Transparency": 0.2,
+      "Option Key Sends": 2,
+      "Right Option Key Sends": 2,
+      "ASCII Anti Aliased": true,
+      "Non-ASCII Anti Aliased": true,
+
+      "Foreground Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.12,
+        "Green Component": 0.12,
+        "Blue Component": 0.12,
+        "Alpha Component": 1
+      },
+      "Background Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.98,
+        "Green Component": 0.98,
+        "Blue Component": 0.98,
+        "Alpha Component": 1
+      },
+      "Selection Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.75,
+        "Green Component": 0.87,
+        "Blue Component": 1.0,
+        "Alpha Component": 1
+      },
+      "Cursor Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.2,
+        "Green Component": 0.2,
+        "Blue Component": 0.7,
+        "Alpha Component": 1
+      },
+      "Cursor Text Color": {
+        "Color Space": "sRGB",
+        "Red Component": 1.0,
+        "Green Component": 1.0,
+        "Blue Component": 1.0,
+        "Alpha Component": 1
+      }
+    }
+  ]
+}
