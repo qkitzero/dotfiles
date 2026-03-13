@@ -1,6 +1,6 @@
 {
   "extensions.ignoreRecommendations": true,
-  "workbench.colorTheme": "Monokai",
+  "workbench.colorTheme": "Experimental Light",
   "editor.formatOnSave": true,
   "workbench.sideBar.location": "right",
 
