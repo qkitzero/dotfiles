@@ -12,5 +12,9 @@ BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
 ISSUE_NUMBER=$(echo "$BRANCH_NAME" | sed -nE 's#.*/([0-9]+).*#\1#p')
 
 if [ -n "$ISSUE_NUMBER" ]; then
+  if grep -qE "\(#[0-9]+\)" "$COMMIT_MSG_FILE"; then
+    exit 0
+  fi
+
   sed -i.bak -E "1s/$/ (#$ISSUE_NUMBER)/" "$COMMIT_MSG_FILE"
 fi
