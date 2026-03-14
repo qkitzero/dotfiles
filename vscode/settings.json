@@ -1,6 +1,6 @@
 {
   "extensions.ignoreRecommendations": true,
-  "workbench.colorTheme": "Experimental Light",
+  "workbench.colorTheme": "Default Light Modern",
   "editor.formatOnSave": true,
   "workbench.sideBar.location": "right",
 
