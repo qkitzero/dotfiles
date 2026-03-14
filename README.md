@@ -1,5 +1,7 @@
 # Dev Environment
 
+- github
+- workflows
 - git
 - githooks
 - zsh
