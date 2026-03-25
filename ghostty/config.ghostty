@@ -3,3 +3,13 @@ background-opacity = 0.8
 background-blur = true
 unfocused-split-opacity = 0.9
 unfocused-split-fill = #000000
+keybind = ctrl+a=text:\x01
+keybind = ctrl+b=text:\x02
+keybind = ctrl+c=text:\x03
+keybind = ctrl+d=text:\x04
+keybind = ctrl+e=text:\x05
+keybind = ctrl+f=text:\x06
+keybind = ctrl+h=text:\x08
+keybind = ctrl+p=text:\x10
+keybind = ctrl+n=text:\x0e
+keybind = ctrl+enter=text:\x0d
