@@ -13,3 +13,7 @@
     sd = stash drop
 	us = reset HEAD --
 	re = reset --soft HEAD^
+	wl = worktree list
+	wa = worktree add
+	wr = worktree remove
+	wp = worktree prune
