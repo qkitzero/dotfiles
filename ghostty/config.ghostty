@@ -1,3 +1,5 @@
 theme = GitHub Light Default
-background-opacity = 0.5
+background-opacity = 0.8
 background-blur = true
+unfocused-split-opacity = 0.9
+unfocused-split-fill = #000000
