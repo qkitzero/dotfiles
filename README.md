@@ -7,6 +7,8 @@
 - zsh
 - oh-my-zsh
 - zsh-autosuggestions
+- ghostty
+- iterm2
 - vscode
 - prettier
 - eslint
