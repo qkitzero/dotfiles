@@ -13,4 +13,5 @@
 - prettier
 - eslint
 - gemini
+- claude
 - raycast
