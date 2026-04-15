@@ -17,3 +17,4 @@ export NVM_DIR="$HOME/.nvm"
 
 # claude code
 export PATH="$HOME/.local/bin:$PATH"
+alias cc="claude"
