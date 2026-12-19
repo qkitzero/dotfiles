@@ -1,7 +1,7 @@
 #!/bin/sh
 input=$(cat)
 
-eval $(echo "$input" | jq -r '
+eval "$(printf '%s' "$input" | jq -r '
   "cwd=\(.cwd | @sh)",
   "model=\((.model.display_name // "") | @sh)",
   "used=\((.context_window.used_percentage // "") | @sh)",
@@ -11,7 +11,7 @@ eval $(echo "$input" | jq -r '
   "five_hour_reset=\((.rate_limits.five_hour.resets_at // "") | @sh)",
   "seven_day=\((.rate_limits.seven_day.used_percentage // "") | @sh)",
   "seven_day_reset=\((.rate_limits.seven_day.resets_at // "") | @sh)"
-')
+')"
 
 dir=$(basename "$cwd")
 branch=$(git -C "$cwd" symbolic-ref --short HEAD 2>/dev/null)
