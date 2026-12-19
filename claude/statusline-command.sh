@@ -15,7 +15,8 @@ eval "$(printf '%s' "$input" | jq -r '
   "pr_number=\((.pr.number // "") | @sh)",
   "pr_url=\((.pr.url // "") | @sh)",
   "pr_state=\((.pr.review_state // "") | @sh)",
-  "pr_kind=\((.pr.kind // "") | @sh)"
+  "pr_kind=\((.pr.kind // "") | @sh)",
+  "cache_cold=\((if .prompt_cache.caching_observed == true and .prompt_cache.warm == false then "1" else "" end) | @sh)"
 ')"
 
 GRAY='\033[90m'
@@ -76,6 +77,7 @@ fi
 [ -n "$used" ] && out="$out $(usage_segment ctx "$used" '' '')"
 [ -n "$five_hour" ] && out="$out $(usage_segment 5h "$five_hour" "$five_hour_reset" '+%H:%M')"
 [ -n "$seven_day" ] && out="$out $(usage_segment 7d "$seven_day" "$seven_day_reset" '+%m/%d')"
+[ -n "$cache_cold" ] && out="$out $(printf '\033[33mcache:cold\033[0m')"
 [ -n "$added" ] && out="$out $(printf '\033[32m+%s\033[0m' "$added")"
 [ -n "$removed" ] && out="$out $(printf '\033[31m-%s\033[0m' "$removed")"
 
