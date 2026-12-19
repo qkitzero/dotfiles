@@ -13,6 +13,34 @@ eval "$(printf '%s' "$input" | jq -r '
   "seven_day_reset=\((.rate_limits.seven_day.resets_at // "") | @sh)"
 ')"
 
+GRAY='\033[90m'
+RESET='\033[0m'
+
+pct_color() {
+  p=$(printf '%.0f' "$1" 2>/dev/null)
+  if [ "${p:-0}" -ge 90 ]; then
+    printf '\033[1;31m'
+  elif [ "${p:-0}" -ge 70 ]; then
+    printf '\033[33m'
+  else
+    printf '\033[32m'
+  fi
+}
+
+fmt_epoch() {
+  date -r "$1" "$2" 2>/dev/null || date -d "@$1" "$2" 2>/dev/null
+}
+
+usage_segment() {
+  label=$1 pct=$2 reset=$3 reset_fmt=$4
+  seg=$(printf "${GRAY}%s:${RESET}%s%.0f%%${RESET}" "$label" "$(pct_color "$pct")" "$pct")
+  if [ -n "$reset" ]; then
+    reset_str=$(fmt_epoch "$reset" "$reset_fmt")
+    [ -n "$reset_str" ] && seg="${seg}$(printf "${GRAY}(%s)${RESET}" "$reset_str")"
+  fi
+  printf '%s' "$seg"
+}
+
 dir=''
 branch=''
 if [ -n "$cwd" ]; then
@@ -24,25 +52,13 @@ fi
 # Build output
 out=$(printf '\033[36m%s\033[0m' "$dir")
 [ -n "$branch" ] && out="$out $(printf '\033[31m%s\033[0m' "$branch")"
-[ -n "$used" ] && out="$out $(printf '\033[90mctx:\033[0m\033[33m%.0f%%\033[0m' "$used")"
-if [ -n "$five_hour" ]; then
-  five_hour_str=$(printf '\033[90m5h:\033[0m\033[34m%.0f%%\033[0m' "$five_hour")
-  if [ -n "$five_hour_reset" ]; then
-    reset_time=$(date -r "$five_hour_reset" '+%H:%M' 2>/dev/null)
-    [ -n "$reset_time" ] && five_hour_str="${five_hour_str}$(printf '\033[90m(%s)\033[0m' "$reset_time")"
-  fi
-  out="$out $five_hour_str"
-fi
-if [ -n "$seven_day" ]; then
-  seven_day_str=$(printf '\033[90m7d:\033[0m\033[35m%.0f%%\033[0m' "$seven_day")
-  if [ -n "$seven_day_reset" ]; then
-    reset_date=$(date -r "$seven_day_reset" '+%m/%d' 2>/dev/null)
-    [ -n "$reset_date" ] && seven_day_str="${seven_day_str}$(printf '\033[90m(%s)\033[0m' "$reset_date")"
-  fi
-  out="$out $seven_day_str"
-fi
+
+[ -n "$used" ] && out="$out $(usage_segment ctx "$used" '' '')"
+[ -n "$five_hour" ] && out="$out $(usage_segment 5h "$five_hour" "$five_hour_reset" '+%H:%M')"
+[ -n "$seven_day" ] && out="$out $(usage_segment 7d "$seven_day" "$seven_day_reset" '+%m/%d')"
 [ -n "$added" ] && out="$out $(printf '\033[32m+%s\033[0m' "$added")"
 [ -n "$removed" ] && out="$out $(printf '\033[31m-%s\033[0m' "$removed")"
-[ -n "$model" ] && out="$out $(printf '\033[90m%s\033[0m' "$model")"
+
+[ -n "$model" ] && out="$out $(printf "${GRAY}%s${RESET}" "$model")"
 
 printf '%s' "$out"
