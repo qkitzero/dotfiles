@@ -2,7 +2,7 @@
 input=$(cat)
 
 eval "$(printf '%s' "$input" | jq -r '
-  "cwd=\(.cwd | @sh)",
+  "cwd=\((.workspace.current_dir // .cwd // "") | @sh)",
   "model=\((.model.display_name // "") | @sh)",
   "used=\((.context_window.used_percentage // "") | @sh)",
   "added=\((.cost.total_lines_added // "") | @sh)",
