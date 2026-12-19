@@ -4,6 +4,7 @@ input=$(cat)
 eval "$(printf '%s' "$input" | jq -r '
   "cwd=\((.workspace.current_dir // .cwd // "") | @sh)",
   "model=\((.model.display_name // "") | @sh)",
+  "effort=\((.effort.level // "") | @sh)",
   "used=\((.context_window.used_percentage // "") | @sh)",
   "added=\((.cost.total_lines_added // "") | @sh)",
   "removed=\((.cost.total_lines_removed // "") | @sh)",
@@ -59,6 +60,10 @@ out=$(printf '\033[36m%s\033[0m' "$dir")
 [ -n "$added" ] && out="$out $(printf '\033[32m+%s\033[0m' "$added")"
 [ -n "$removed" ] && out="$out $(printf '\033[31m-%s\033[0m' "$removed")"
 
-[ -n "$model" ] && out="$out $(printf "${GRAY}%s${RESET}" "$model")"
+if [ -n "$model" ]; then
+  model_str=$model
+  [ -n "$effort" ] && model_str="${model_str}·${effort}"
+  out="$out $(printf "${GRAY}%s${RESET}" "$model_str")"
+fi
 
 printf '%s' "$out"
