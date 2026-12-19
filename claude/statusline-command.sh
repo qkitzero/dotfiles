@@ -12,10 +12,6 @@ eval "$(printf '%s' "$input" | jq -r '
   "five_hour_reset=\((.rate_limits.five_hour.resets_at // "") | @sh)",
   "seven_day=\((.rate_limits.seven_day.used_percentage // "") | @sh)",
   "seven_day_reset=\((.rate_limits.seven_day.resets_at // "") | @sh)",
-  "pr_number=\((.pr.number // "") | @sh)",
-  "pr_url=\((.pr.url // "") | @sh)",
-  "pr_state=\((.pr.review_state // "") | @sh)",
-  "pr_kind=\((.pr.kind // "") | @sh)",
   "cache_cold=\((if .prompt_cache.caching_observed == true and .prompt_cache.warm == false then "1" else "" end) | @sh)"
 ')"
 
@@ -58,21 +54,6 @@ fi
 # Build output
 out=$(printf '\033[36m%s\033[0m' "$dir")
 [ -n "$branch" ] && out="$out $(printf '\033[31m%s\033[0m' "$branch")"
-
-if [ -n "$pr_number" ]; then
-  prefix='#'
-  [ "$pr_kind" = "mr" ] && prefix='!'
-  case "$pr_state" in
-    approved) mark=$(printf '\033[32m✓\033[0m') ;;
-    changes_requested) mark=$(printf '\033[31m✗\033[0m') ;;
-    pending) mark=$(printf '\033[33m●\033[0m') ;;
-    draft) mark=$(printf "${GRAY}○${RESET}") ;;
-    *) mark='' ;;
-  esac
-  pr_text=$(printf '\033[34m%s%s\033[0m' "$prefix" "$pr_number")
-  [ -n "$pr_url" ] && pr_text=$(printf '\033]8;;%s\033\\%s\033]8;;\033\\' "$pr_url" "$pr_text")
-  out="$out ${pr_text}${mark}"
-fi
 
 [ -n "$used" ] && out="$out $(usage_segment ctx "$used" '' '')"
 [ -n "$five_hour" ] && out="$out $(usage_segment 5h "$five_hour" "$five_hour_reset" '+%H:%M')"
