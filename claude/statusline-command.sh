@@ -13,8 +13,13 @@ eval "$(printf '%s' "$input" | jq -r '
   "seven_day_reset=\((.rate_limits.seven_day.resets_at // "") | @sh)"
 ')"
 
-dir=$(basename "$cwd")
-branch=$(git -C "$cwd" symbolic-ref --short HEAD 2>/dev/null)
+dir=''
+branch=''
+if [ -n "$cwd" ]; then
+  dir=$(basename "$cwd")
+  branch=$(git -C "$cwd" symbolic-ref --short HEAD 2>/dev/null ||
+    git -C "$cwd" rev-parse --short HEAD 2>/dev/null)
+fi
 
 # Build output
 out=$(printf '\033[36m%s\033[0m' "$dir")
